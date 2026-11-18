@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F0E9;color:#353A34;font-family:'Jost',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font-family:inherit;font-size:14px;color:inherit}
+button{cursor:pointer}
+input,select,textarea{border:1px solid #C7CDC2;background:#FBF9F4;border-radius:12px;padding:10px 12px;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:#353A34}
+.serif{font-family:'Cormorant Garamond',serif;font-weight:400}
+@media (max-width:820px){.shell{flex-direction:column!important}.side{width:auto!important;flex-direction:row!important;align-items:center!important;padding:14px 18px!important}.grid4{grid-template-columns:1fr 1fr!important}.grid2{grid-template-columns:1fr!important}}
+</style>
+</helmet>
+
+<div class="shell" style="display:flex;min-height:100vh;background:#F4F0E9">
+  <aside class="side" style="width:232px;flex-shrink:0;background:#353A34;color:#F4F0E9;padding:32px 22px;display:flex;flex-direction:column;gap:32px;box-sizing:border-box">
+    <div>
+      <p class="serif" style="margin:0;font-size:26px;line-height:1">Côté Fleurs</p>
+      <p style="margin:6px 0 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#C7CDC2">Growth partnership</p>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:6px">
+      <button onClick="{{ goDash }}" style="text-align:left;background:{{ navDashBg }};color:{{ navDashFg }};border:none;padding:12px 14px;border-radius:14px;font-size:14px;letter-spacing:.04em">Dashboard</button>
+      <button onClick="{{ goAppr }}" style="display:flex;justify-content:space-between;align-items:center;background:{{ navApprBg }};color:{{ navApprFg }};border:none;padding:12px 14px;border-radius:14px;font-size:14px;letter-spacing:.04em">
+        <span>Approvals</span><span style="background:#C7CDC2;color:#353A34;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:500">{{ pending }}</span>
+      </button>
+    </nav>
+  </aside>
+
+  <main style="flex:1;min-width:0;padding:44px clamp(20px,4vw,52px);box-sizing:border-box">
+
+    <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+      <p style="margin:0 0 10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#5E6356">Activations · Nov 2026 – Feb 2027</p>
+      <h1 class="serif" style="margin:0 0 28px;font-size:clamp(44px,6vw,72px);line-height:1">Dashboard</h1>
+      <div class="grid4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:36px">
+        <div style="background:#FBF9F4;border:1px solid #C7CDC2;border-radius:20px;padding:18px 20px"><p style="margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5E6356">Tasks</p><p class="serif" style="margin:6px 0 0;font-size:42px;line-height:1">{{ stats.total }}</p></div>
+        <div style="background:#FBF9F4;border:1px solid #C7CDC2;border-radius:20px;padding:18px 20px"><p style="margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5E6356">Awaiting approval</p><p class="serif" style="margin:6px 0 0;font-size:42px;line-height:1">{{ stats.review }}</p></div>
+        <div style="background:#FBF9F4;border:1px solid #C7CDC2;border-radius:20px;padding:18px 20px"><p style="margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5E6356">Approved</p><p class="serif" style="margin:6px 0 0;font-size:42px;line-height:1">{{ stats.approved }}</p></div>
+        <div style="background:#FBF9F4;border:1px solid #C7CDC2;border-radius:20px;padding:18px 20px"><p style="margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5E6356">Published</p><p class="serif" style="margin:6px 0 0;font-size:42px;line-height:1">{{ stats.published }}</p></div>
+      </div>
+
+      <div class="grid2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start">
+        <sc-for list="{{ cards }}" as="c" hint-placeholder-count="6">
+          <article style="background:#FBF9F4;border:1px solid #C7CDC2;border-radius:24px;padding:22px 24px;display:flex;flex-direction:column;gap:14px;min-width:0">
+            <button onClick="{{ c.toggle }}" style="background:none;border:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:10px">
+              <span style="display:flex;justify-content:space-between;gap:12px;align-items:baseline">
+                <span class="serif" style="font-size:30px;line-height:1.05">{{ c.name }}</span>
+                <span style="font-size:12px;letter-spacing:.08em;color:#5E6356;white-space:nowrap">{{ c.due }}</span>
+              </span>
+              <span style="font-size:13px;color:#5E6356">{{ c.owner }} · {{ c.count }}</span>
+              <span style="display:block;height:6px;background:#E5D8D1;border-radius:999px;overflow:hidden"><span style="display:block;height:100%;width:{{ c.pctW }};background:#353A34;border-radius:999px"></span></span>
+            </button>
+            <sc-if value="{{ c.isOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #C7CDC2;padding-top:14px">
+                <sc-for list="{{ c.tasks }}" as="t" hint-placeholder-count="2">
+                  <div style="border:1px solid #E5D8D1;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+                      <span style="font-size:15px;font-weight:400">{{ t.title }}</span>
+                      <span style="background:{{ t.bg }};color:{{ t.fg }};border-radius:999px;padding:4px 11px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap">{{ t.label }}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+                      <span style="font-size:12px;color:#5E6356">{{ t.nFiles }} attachment(s)</span>
+                      <button onClick="{{ t.open }}" style="background:none;border:1px solid #353A34;border-radius:999px;padding:7px 14px;font-size:12px;letter-spacing:.1em;text-transform:uppercase">{{ t.openLabel }}</button>
+                    </div>
+
+                    <sc-if value="{{ t.isOpen }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-direction:column;gap:10px;background:#F4F0E9;border-radius:14px;padding:14px">
+                        <sc-for list="{{ t.files }}" as="f" hint-placeholder-count="0">
+                          <p style="margin:0;font-size:13px">📎 {{ f.type }} — {{ f.name }}</p>
+                        </sc-for>
+                        <sc-for list="{{ t.comments }}" as="m" hint-placeholder-count="0">
+                          <p style="margin:0;font-size:13px;color:#555A50"><strong style="font-weight:500">{{ m.who }}:</strong> {{ m.text }}</p>
+                        </sc-for>
+                        <sc-if value="{{ t.canSubmit }}" hint-placeholder-val="{{ false }}">
+                          <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid #C7CDC2;padding-top:10px">
+                            <p style="margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5E6356">Attach delivery</p>
+                            <div style="display:grid;grid-template-columns:150px 1fr;gap:8px">
+                              <select value="{{ dType }}" onChange="{{ setDType }}"><option value="PDF">PDF</option><option value="Google Sheet">Google Sheet</option><option value="Google Doc">Google Doc</option></select>
+                              <input value="{{ dName }}" onInput="{{ setDName }}" placeholder="File name">
+                            </div>
+                            <div style="display:flex;gap:8px">
+                              <input value="{{ dUrl }}" onInput="{{ setDUrl }}" placeholder="Link (Google Sheet / Doc, optional)" style="flex:1">
+                              <button onClick="{{ addDraft }}" style="background:#C7CDC2;border:none;border-radius:12px;padding:0 14px">Add</button>
+                            </div>
+                            <sc-for list="{{ drafts }}" as="d" hint-placeholder-count="0">
+                              <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px"><span>{{ d.type }} — {{ d.name }}</span><button onClick="{{ d.remove }}" style="background:none;border:none;color:#5E6356;font-size:12px">Remove</button></div>
+                            </sc-for>
+                            <button onClick="{{ t.submit }}" style="background:#353A34;color:#F4F0E9;border:none;border-radius:999px;padding:11px 16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase">Submit for approval</button>
+                          </div>
+                        </sc-if>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </article>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isApprovals }}" hint-placeholder-val="{{ false }}">
+      <p style="margin:0 0 10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#5E6356">Leadership</p>
+      <h1 class="serif" style="margin:0 0 10px;font-size:clamp(44px,6vw,72px);line-height:1">Approvals</h1>
+      <p style="margin:0 0 30px;font-size:15px;max-width:560px;line-height:1.6;color:#555A50">Agreed items go here once a team member submits them. Approve to release for publishing, or request changes with a comment.</p>
+      <div style="display:flex;flex-direction:column;gap:16px;max-width:860px">
+        <sc-for list="{{ approvals }}" as="it" hint-placeholder-count="2">
+          <article style="background:#FBF9F4;border:1px solid #C7CDC2;border-radius:24px;padding:22px 24px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+              <div><p style="margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5E6356">{{ it.act }}</p><p class="serif" style="margin:4px 0 0;font-size:28px;line-height:1.1">{{ it.title }}</p></div>
+              <span style="background:{{ it.bg }};color:{{ it.fg }};border-radius:999px;padding:5px 12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap">{{ it.label }}</span>
+            </div>
+            <sc-for list="{{ it.files }}" as="f" hint-placeholder-count="0">
+              <p style="margin:0;font-size:14px">📎 {{ f.type }} — {{ f.name }}</p>
+            </sc-for>
+            <sc-for list="{{ it.comments }}" as="m" hint-placeholder-count="0">
+              <p style="margin:0;font-size:14px;color:#555A50;background:#F4F0E9;border-radius:12px;padding:10px 12px"><strong style="font-weight:500">{{ m.who }}:</strong> {{ m.text }}</p>
+            </sc-for>
+            <sc-if value="{{ it.isOpenable }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #E5D8D1;padding-top:14px">
+                <textarea value="{{ it.cmtText }}" onInput="{{ it.setCmt }}" placeholder="Leave a comment for the team" rows="2" style="resize:vertical;width:100%;box-sizing:border-box"></textarea>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                  <sc-if value="{{ it.isReview }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ it.approve }}" style="background:#353A34;color:#F4F0E9;border:none;border-radius:999px;padding:11px 18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase">Approve</button>
+                    <button onClick="{{ it.changes }}" style="background:none;border:1px solid #353A34;border-radius:999px;padding:10px 18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase">Request changes</button>
+                  </sc-if>
+                  <sc-if value="{{ it.isApproved }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ it.publish }}" style="background:#353A34;color:#F4F0E9;border:none;border-radius:999px;padding:11px 18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase">Mark published</button>
+                  </sc-if>
+                  <button onClick="{{ it.addComment }}" style="background:none;border:none;padding:10px 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:underline">Comment only</button>
+                </div>
+              </div>
+            </sc-if>
+          </article>
+        </sc-for>
+      </div>
+    </sc-if>
+  </main>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { view: 'dash', openAct: 'a1', openTask: null, acts: this.seed(), dType: 'PDF', dName: '', dUrl: '', draft: [], cmt: {} };
+  seed() {
+    return this.seedAll().map(a => ({ ...a, tasks: a.tasks.map(t => ({ ...t, status: 'todo', files: [], comments: [] })) }));
+  }
+  seedAll() {
+    return [
+      { id: 'a1', name: 'Audit & priorities', owner: 'Strategy lead', due: 'Dec 2', tasks: [
+        { id: 't1', title: 'Business & marketing audit', status: 'review', files: [{ type: 'PDF', name: 'Marketing audit v2.pdf' }], comments: [] },
+        { id: 't2', title: 'Customer journey map', status: 'progress', files: [], comments: [] }] },
+      { id: 'a2', name: 'Social calendars', owner: 'Content lead', due: 'Dec 15', tasks: [
+        { id: 't3', title: 'Month 1 calendar', status: 'approved', files: [{ type: 'Google Sheet', name: 'Dec calendar' }], comments: [{ who: 'Leadership', text: 'Good balance of product and gifting.' }] },
+        { id: 't4', title: 'Month 2 calendar', status: 'todo', files: [], comments: [] },
+        { id: 't5', title: 'Month 3 calendar', status: 'todo', files: [], comments: [] }] },
+      { id: 'a3', name: 'Digital visibility', owner: 'Web & SEO', due: 'Dec 20', tasks: [
+        { id: 't6', title: 'Local SEO & AI-search review', status: 'progress', files: [], comments: [] },
+        { id: 't7', title: 'Website copy refresh', status: 'todo', files: [], comments: [] }] },
+      { id: 'a4', name: 'Partnerships & B2B', owner: 'Partnerships', due: 'Jan 8', tasks: [
+        { id: 't8', title: 'LinkedIn page setup', status: 'published', files: [{ type: 'PDF', name: 'LinkedIn brief.pdf' }], comments: [] },
+        { id: 't9', title: 'B2B opportunity map', status: 'todo', files: [], comments: [] }] },
+      { id: 'a5', name: 'Eid Al Etihad activation', owner: 'Brand & creative', due: 'Dec 1', tasks: [
+        { id: 't10', title: 'Brand-first campaign concept', status: 'changes', files: [{ type: 'Google Doc', name: 'Eid concept doc' }], comments: [{ who: 'Leadership', text: 'Tighten the heritage angle; keep it non-promotional.' }] },
+        { id: 't11', title: 'Seasonal product-line promotion', status: 'todo', files: [], comments: [] }] },
+      { id: 'a6', name: 'Governance & reporting', owner: 'Account lead', due: 'Dec 5', tasks: [
+        { id: 't12', title: '90-day roadmap', status: 'review', files: [{ type: 'Google Sheet', name: '90-day roadmap' }], comments: [] },
+        { id: 't13', title: 'Month 1 progress update', status: 'todo', files: [], comments: [] }] }
+    ];
+  }
+  upd(id, fn) {
+    this.setState(st => ({ acts: st.acts.map(a => ({ ...a, tasks: a.tasks.map(t => t.id === id ? fn(t) : t) })) }));
+  }
+  submit(id) {
+    const d = this.state.draft;
+    if (!d.length) return;
+    this.upd(id, t => ({ ...t, files: [...t.files, ...d], status: 'review' }));
+    this.setState({ draft: [], openTask: null });
+  }
+  approve(id) { this.upd(id, t => ({ ...t, status: 'approved' })); }
+  publish(id) { this.upd(id, t => ({ ...t, status: 'published' })); }
+  takeCmt(id) {
+    const txt = (this.state.cmt[id] || '').trim();
+    const c = { ...this.state.cmt }; delete c[id];
+    this.setState({ cmt: c });
+    return txt;
+  }
+  requestChanges(id) {
+    const txt = this.takeCmt(id);
+    if (!txt) return;
+    this.upd(id, t => ({ ...t, status: 'changes', comments: [...t.comments, { who: 'Leadership', text: txt }] }));
+  }
+  addComment(id) {
+    const txt = this.takeCmt(id);
+    if (!txt) return;
+    this.upd(id, t => ({ ...t, comments: [...t.comments, { who: 'Leadership', text: txt }] }));
+  }
+  renderVals() {
+    const s = this.state;
+    const LABEL = { todo: 'To do', progress: 'In progress', review: 'Awaiting approval', changes: 'Changes requested', approved: 'Approved for publishing', published: 'Published' };
+    const TONE = { todo: ['#E5D8D1', '#353A34'], progress: ['#C7CDC2', '#353A34'], review: ['#353A34', '#F4F0E9'], changes: ['#E9C9B6', '#353A34'], approved: ['#D9E3D2', '#353A34'], published: ['#5E6356', '#F4F0E9'] };
+    const mkT = (t, a) => {
+      const [bg, fg] = TONE[t.status];
+      const isOpen = this.state.openTask === t.id;
+      return {
+        id: t.id, title: t.title, act: a.name, label: LABEL[t.status], bg, fg,
+        files: t.files, nFiles: t.files.length, comments: t.comments, isOpen,
+        openLabel: isOpen ? 'Close' : 'Open',
+        canSubmit: t.status !== 'review' && t.status !== 'approved' && t.status !== 'published',
+        isReview: t.status === 'review', isApproved: t.status === 'approved',
+        isOpenable: t.status === 'review' || t.status === 'approved',
+        cmtText: this.state.cmt[t.id] || '',
+        open: () => this.setState({ openTask: this.state.openTask === t.id ? null : t.id, draft: [], dName: '', dUrl: '' }),
+        submit: () => this.submit(t.id),
+        approve: () => this.approve(t.id),
+        changes: () => this.requestChanges(t.id),
+        publish: () => this.publish(t.id),
+        addComment: () => this.addComment(t.id),
+        setCmt: e => this.setState({ cmt: { ...this.state.cmt, [t.id]: e.target.value } })
+      };
+    };
+    const all = s.acts.flatMap(a => a.tasks.map(t => ({ t, a })));
+    const cards = s.acts.map(a => {
+      const ready = a.tasks.filter(t => t.status === 'approved' || t.status === 'published').length;
+      const total = a.tasks.length;
+      return {
+        id: a.id, name: a.name, owner: a.owner, due: 'Due ' + a.due,
+        count: ready + ' of ' + total + ' complete', pctW: Math.round(ready / total * 100) + '%',
+        isOpen: s.openAct === a.id,
+        toggle: () => this.setState({ openAct: this.state.openAct === a.id ? null : a.id, openTask: null }),
+        tasks: a.tasks.map(t => mkT(t, a))
+      };
+    });
+    const count = st => all.filter(x => x.t.status === st).length;
+    const approvals = all.filter(x => x.t.status === 'review' || x.t.status === 'approved' || x.t.status === 'changes' || x.t.status === 'published')
+      .sort((p, q) => (p.t.status === 'review' ? 0 : 1) - (q.t.status === 'review' ? 0 : 1))
+      .map(x => mkT(x.t, x.a));
+    const drafts = s.draft.map((d, i) => ({ ...d, remove: () => this.setState({ draft: this.state.draft.filter((_, j) => j !== i) }) }));
+    const on = { bg: '#C7CDC2', fg: '#353A34' }, off = { bg: 'transparent', fg: '#F4F0E9' };
+    const dash = s.view === 'dash', appr = s.view === 'approvals';
+    return {
+      isDash: dash, isApprovals: appr,
+      navDashBg: dash ? on.bg : off.bg, navDashFg: dash ? on.fg : off.fg,
+      navApprBg: appr ? on.bg : off.bg, navApprFg: appr ? on.fg : off.fg,
+      pending: count('review'),
+      stats: { total: all.length, review: count('review'), approved: count('approved'), published: count('published') },
+      cards, approvals, drafts,
+      goDash: () => this.setState({ view: 'dash' }),
+      goAppr: () => this.setState({ view: 'approvals' }),
+      dType: s.dType, dName: s.dName, dUrl: s.dUrl,
+      setDType: e => this.setState({ dType: e.target.value }),
+      setDName: e => this.setState({ dName: e.target.value }),
+      setDUrl: e => this.setState({ dUrl: e.target.value }),
+      addDraft: () => {
+        const n = this.state.dName.trim();
+        if (!n) return;
+        this.setState({ draft: [...this.state.draft, { type: this.state.dType, name: n, url: this.state.dUrl.trim() }], dName: '', dUrl: '' });
+      }
+    };
+  }
+}
+
+</script>
+</body>
+</html>
