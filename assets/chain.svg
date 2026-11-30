@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 44" width="22" height="44">
+<defs>
+<linearGradient id="a" gradientUnits="userSpaceOnUse" x1="1" y1="0" x2="21" y2="0">
+<stop offset="0" stop-color="#2E3035"/>
+<stop offset="0.18" stop-color="#8E9298"/>
+<stop offset="0.32" stop-color="#F6F7F8"/>
+<stop offset="0.5" stop-color="#A9ADB3"/>
+<stop offset="0.72" stop-color="#D5D8DC"/>
+<stop offset="0.88" stop-color="#6A6E74"/>
+<stop offset="1" stop-color="#26282C"/>
+</linearGradient>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="7.6" y1="0" x2="14.4" y2="0">
+<stop offset="0" stop-color="#1F2124"/>
+<stop offset="0.3" stop-color="#C9CCD0"/>
+<stop offset="0.45" stop-color="#FFFFFF"/>
+<stop offset="0.7" stop-color="#8A8E94"/>
+<stop offset="1" stop-color="#17181A"/>
+</linearGradient>
+<linearGradient id="c" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="30">
+<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+<stop offset="0.25" stop-color="#FFFFFF" stop-opacity="0"/>
+<stop offset="0.8" stop-color="#000000" stop-opacity="0"/>
+<stop offset="1" stop-color="#000000" stop-opacity="0.5"/>
+</linearGradient>
+</defs>
+<rect x="3.6" y="2.6" width="14.8" height="24.8" rx="7.4" fill="none" stroke="#0B0B0C" stroke-width="5.6"/>
+<rect x="3.6" y="2.6" width="14.8" height="24.8" rx="7.4" fill="none" stroke="url(#a)" stroke-width="4.4"/>
+<rect x="3.6" y="2.6" width="14.8" height="24.8" rx="7.4" fill="none" stroke="url(#c)" stroke-width="4.4"/>
+<rect x="3.6" y="2.6" width="14.8" height="24.8" rx="7.4" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="0.7"/>
+<rect x="7.6" y="-22" width="6.8" height="30" rx="3.4" fill="#0B0B0C"/>
+<rect x="8.2" y="-21.4" width="5.6" height="28.8" rx="2.8" fill="url(#b)"/>
+<rect x="7.6" y="22" width="6.8" height="30" rx="3.4" fill="#0B0B0C"/>
+<rect x="8.2" y="22.6" width="5.6" height="28.8" rx="2.8" fill="url(#b)"/>
+<rect x="8.2" y="22.6" width="5.6" height="5" rx="2.5" fill="#000000" fill-opacity="0.35"/>
+<rect x="8.2" y="2.4" width="5.6" height="5" rx="2.5" fill="#000000" fill-opacity="0.3"/>
+</svg>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>الغلاف — Hammer Club | Hammer Club</title>
+<script>try{if(sessionStorage.getItem('mesweda-ok')!=='1')location.replace('../index.html');}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=Archivo:wdth,wght@125,700;125,900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3A6AC}a:hover{color:#FFFFFF}
+</style>
+<style>
+html,body{height:100%;margin:0;background:#0B0B0B;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);transform-origin:center center}
+</style>
+</head>
+<body>
+<div id="stage">
+<div dir="rtl" style="width: 1920px; height: 1080px; box-sizing: border-box; padding: 72px 96px; display: flex; flex-direction: column; gap: 40px; background: #161616; color: #FFFFFF; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif">
+<header style="display: flex; justify-content: space-between; align-items: center; font-size: 22px; color: #A3A6AC">
+<span>مقترح تطوير أعمال · موجَّه إلى الرئيس التنفيذي والمالك</span>
+<span>الكرادة داخل · بغداد</span>
+</header>
+<main style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; gap: 96px">
+<img src="../assets/lockup-white.png" alt="HAMMER CLUB — STILL BUILDING" style="width: 1728px; height: 229px; display: block">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 64px">
+<div style="display: flex; flex-direction: column; gap: 20px; max-width: 1100px">
+<h1 style="margin: 0; font-family: 'Alexandria', Tahoma, sans-serif; font-weight: 800; font-size: 68px; line-height: 1.6">من نادٍ رياضي إلى نادٍ ينتمي إليه الناس</h1>
+<p style="margin: 0; font-size: 30px; line-height: 1.6; color: #C9CBD0">استراتيجية متكاملة لنموّ Hammer تجارياً: أعضاء أكثر، بقاء أطول، وإيرادات جديدة مبنية على ما تملكونه اليوم.</p>
+</div>
+<div style="background: #C01913; color: #FFFFFF; padding: 14px 32px; font-family: 'Alexandria', Tahoma, sans-serif; font-weight: 600; font-size: 36px; white-space: nowrap">بعدني أبني</div>
+</div>
+</main>
+<footer style="display: flex; justify-content: space-between; align-items: center; font-size: 22px; color: #A3A6AC">
+<span>01 / 13</span>
+<nav style="display: flex; gap: 32px">
+<a href="02.html" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; background: #FFFFFF; color: #161616; font-weight: 600; font-size: 24px; text-decoration: none">التالي ←</a>
+</nav>
+</footer>
+</div>
+</div>
+<script>
+(function(){
+var stage=document.getElementById('stage');
+function fit(){var s=Math.min(window.innerWidth/1920,window.innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+fit();window.addEventListener('resize',fit);
+var next='02.html',prev='';
+document.addEventListener('keydown',function(e){
+if((e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'||e.key==='Enter')&&next){location.href=next;}
+else if((e.key==='ArrowRight'||e.key==='PageUp')&&prev){location.href=prev;}
+else if(e.key==='Escape'){location.href='../index.html';}
+});
+})();
+</script>
+</body>
+</html>
